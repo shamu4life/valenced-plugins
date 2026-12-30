@@ -1,0 +1,5 @@
+{
+	"name": "No Reply Mention",
+	"description": "Turns off reply pings by default on Valenced, with rules for people, roles and servers.",
+	"channels": {}
+}

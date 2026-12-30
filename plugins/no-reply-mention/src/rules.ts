@@ -1,0 +1,134 @@
+export interface Rule {
+	/** Name when the rule was added. Only used for display. */
+	name: string
+	/** Second line in the list, such as the server a role belongs to. */
+	detail?: string
+	ping: boolean
+}
+
+export type RuleKind = 'users' | 'roles' | 'servers'
+
+export interface Settings extends Record<RuleKind, Record<string, Rule>> {
+	pingByDefault: boolean
+}
+
+export const DefaultSettings: Settings = {
+	pingByDefault: false,
+	users: {},
+	roles: {},
+	servers: {},
+}
+
+export function normalizeSettings(
+	stored: Partial<Settings> | undefined,
+): Settings {
+	return { ...DefaultSettings, ...stored }
+}
+
+export interface ReplyTarget {
+	userId: string
+	guildId?: string | null
+	roleIds?: readonly string[]
+}
+
+const find = (rules: Record<string, Rule>, id: string) =>
+	Object.hasOwn(rules, id) ? rules[id] : undefined
+
+/** The most specific rule wins: person, then role, then server, then the default. */
+export function shouldPing(settings: Settings, target: ReplyTarget): boolean {
+	const user = find(settings.users, target.userId)
+	if (user) return user.ping
+
+	const { guildId } = target
+	if (guildId) {
+		const roles = (target.roleIds ?? [])
+			.map(id => find(settings.roles, id))
+			.filter(rule => rule !== undefined)
+		if (roles.length) return roles.every(rule => rule.ping)
+
+		const server = find(settings.servers, guildId)
+		if (server) return server.ping
+	}
+
+	return settings.pingByDefault
+}
+
+export interface PendingReply {
+	channel?: { guild_id?: string | null }
+	message?: { author?: { id?: string } }
+	shouldMention?: boolean
+	showMentionToggle?: boolean
+}
+
+export function applyRules<T extends PendingReply>(
+	reply: T,
+	settings: Settings,
+	getRoleIds: (guildId: string, userId: string) => string[] | undefined,
+): T {
+	const userId = reply.message?.author?.id
+	// Discord hides the button where the choice doesn't apply, such as your own messages.
+	if (!userId || reply.showMentionToggle === false) return reply
+
+	const guildId = reply.channel?.guild_id
+	let roleIds: string[] | undefined
+	try {
+		if (guildId) roleIds = getRoleIds(guildId, userId)
+	} catch {
+		// Without roles, the server and default rules still apply.
+	}
+
+	return {
+		...reply,
+		shouldMention: shouldPing(settings, { userId, guildId, roleIds }),
+	}
+}
+
+export function setRule(
+	settings: Settings,
+	kind: RuleKind,
+	id: string,
+	rule: Rule,
+): Settings {
+	return { ...settings, [kind]: { ...settings[kind], [id]: rule } }
+}
+
+export function removeRule(
+	settings: Settings,
+	kind: RuleKind,
+	id: string,
+): Settings {
+	const { [id]: _, ...rest } = settings[kind]
+	return { ...settings, [kind]: rest }
+}
+
+export interface Target {
+	kind: RuleKind
+	id: string
+	name: string
+	detail?: string
+}
+
+export function searchTargets(
+	targets: readonly Target[],
+	text: string,
+	limit = 25,
+): Target[] {
+	const query = text.trim().replace(/^@/, '').toLowerCase()
+	if (!query) return []
+
+	const ranked: [rank: number, target: Target][] = []
+	for (const target of targets) {
+		const name = target.name.toLowerCase()
+		const detail = target.detail?.toLowerCase().replace(/^@/, '')
+		if (target.id === query || name.startsWith(query)) ranked.push([0, target])
+		else if (name.includes(query)) ranked.push([1, target])
+		else if (detail?.includes(query)) ranked.push([2, target])
+	}
+	if (!ranked.length && /^\d{17,20}$/.test(query))
+		return [{ kind: 'users', id: query, name: query, detail: 'Add by user ID' }]
+
+	return ranked
+		.sort(([a], [b]) => a - b)
+		.slice(0, limit)
+		.map(([, target]) => target)
+}
