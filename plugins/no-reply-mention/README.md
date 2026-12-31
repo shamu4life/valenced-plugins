@@ -4,9 +4,10 @@ A [Valenced](https://valenced.app) plugin for Discord mobile that turns off repl
 
 - In servers, replies start with the mention button at **@ OFF**. Tap it to ping for that one reply.
 - Rules can turn pings on or off for a person, a role or a whole server.
+- One-to-one DMs have their own switch. It's off to begin with, like Discord.
 - You add rules by searching for a name. They're saved by ID, so a rename doesn't break them.
 
-**Does not:** touch names you @ in the message itself, or replies to your own messages. Replies in DMs and group chats keep Discord's own default.
+**Does not:** touch names you @ in the message itself, or replies to your own messages. Replies in group chats keep Discord's own default.
 
 ## Install
 
@@ -30,18 +31,20 @@ You can also download the ZIP from [Releases](https://github.com/shamu4life/vale
 
 ## Rules
 
-Tap the plugin, then **Settings**. When several rules match, the first one in this table wins:
+Tap the plugin, then **Settings**. Rules only apply in servers. When several match, the first one in this table wins:
 
 | Rule | Applies to |
 |---|---|
 | Person | That person, in every server |
 | Role | Anyone with the role. If someone has two roles with different rules, they aren't pinged. |
 | Server | Everyone else in that server |
-| Ping by default | Everyone in a server that no other rule covers. Off to begin with. |
+| Ping by default in servers | Everyone in a server that no other rule covers. Off to begin with. |
 
 So to ping everyone in one server except one person, add the server with its switch on and that person with theirs off.
 
 Search covers your servers, their roles and anyone Discord has loaded. Add a server's name to narrow down a common role, such as `moderator book club`. If someone doesn't show up, paste their user ID.
+
+For DMs, use **Ping by default in DMs**. It covers every one-to-one DM, and the rules above don't change it.
 
 ## Help
 

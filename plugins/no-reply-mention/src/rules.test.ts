@@ -91,14 +91,36 @@ describe('applyRules', () => {
 		const s = settings({ pingByDefault: true })
 		expect(applyRules(p, s, lookups)).toEqual(p)
 	})
-	test('leaves DMs and group chats alone, whatever the rules say', () => {
-		const s = settings({ pingByDefault: true, users: { u1: rule(true) } })
-		for (const guild_id of [null, undefined])
-			for (const shouldMention of [false, true]) {
-				const p = payload({ channel: { id: 'c1', guild_id }, shouldMention })
-				expect(applyRules(p, s, lookups)).toBe(p)
-				expect(applyRules(p, DefaultSettings, lookups)).toBe(p)
-			}
+	test('one-to-one DMs only follow their own switch', () => {
+		const rules = { pingByDefault: true, users: { u1: rule(true) } }
+		const dm = { channel: { id: 'c1', type: 1, guild_id: null } }
+		for (const shouldMention of [false, true]) {
+			const p = payload({ ...dm, shouldMention })
+			const ping = (s: Settings) => applyRules(p, s, lookups).shouldMention
+			expect(ping(settings(rules))).toBe(false)
+			expect(ping(settings({ pingInDMs: true }))).toBe(true)
+		}
+	})
+	test('the DM switch does not change servers', () => {
+		const s = settings({ pingInDMs: true })
+		expect(applyRules(payload(), s, lookups).shouldMention).toBe(false)
+	})
+	test('leaves group chats alone, whatever the settings say', () => {
+		const s = settings({
+			pingByDefault: true,
+			pingInDMs: true,
+			users: { u1: rule(true) },
+		})
+		for (const shouldMention of [false, true]) {
+			const channel = { id: 'c1', type: 3, guild_id: null }
+			const p = payload({ channel, shouldMention })
+			expect(applyRules(p, s, lookups)).toBe(p)
+			expect(applyRules(p, DefaultSettings, lookups)).toBe(p)
+		}
+	})
+	test('settings saved before the DM switch existed keep it off', () => {
+		const { pingInDMs: _, ...old } = settings({ pingByDefault: true })
+		expect(normalizeSettings(old).pingInDMs).toBe(false)
 	})
 	test('leaves replies to your own messages alone', () => {
 		const p = payload({

@@ -10,10 +10,13 @@ export type RuleKind = 'users' | 'roles' | 'servers'
 
 export interface Settings extends Record<RuleKind, Record<string, Rule>> {
 	pingByDefault: boolean
+	/** One-to-one DMs only. */
+	pingInDMs: boolean
 }
 
 export const DefaultSettings: Settings = {
 	pingByDefault: false,
+	pingInDMs: false,
 	users: {},
 	roles: {},
 	servers: {},
@@ -49,7 +52,7 @@ export function shouldPing(settings: Settings, target: ReplyTarget): boolean {
 }
 
 export interface PendingReply {
-	channel?: { guild_id?: string | null }
+	channel?: { type?: number; guild_id?: string | null }
 	message?: { author?: { id?: string } }
 	shouldMention?: boolean
 	showMentionToggle?: boolean
@@ -59,6 +62,9 @@ export interface Lookups {
 	getRoleIds(guildId: string, userId: string): string[] | undefined
 	getOwnId(): string | undefined
 }
+
+/** Discord's channel type for a one-to-one DM. */
+const DirectMessage = 1
 
 export function applyRules<T extends PendingReply>(
 	reply: T,
@@ -70,7 +76,10 @@ export function applyRules<T extends PendingReply>(
 	if (!userId || reply.showMentionToggle === false) return reply
 	if (userId === getOwnId()) return reply
 
-	// DMs and group chats keep Discord's own default.
+	if (reply.channel?.type === DirectMessage)
+		return { ...reply, shouldMention: settings.pingInDMs }
+
+	// Group chats keep Discord's own default.
 	const guildId = reply.channel?.guild_id
 	if (!guildId) return reply
 

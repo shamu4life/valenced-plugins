@@ -4,7 +4,7 @@
 	"name": "No Reply Mention",
 	"description": "Turns off reply pings by default, with rules for people, roles and servers.",
 	"author": "Shamu (https://github.com/shamu4life \"GitHub\")",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"icon": "ic_swipe_reply_24px",
 	"dependencies": {
 		"valenced.api": { "version": ">=1 <2" },

@@ -40,12 +40,18 @@ export default function SettingsComponent({
 				<Stack spacing={24}>
 					<TableRowGroup>
 						<TableSwitchRow
-							label="Ping by default"
-							subLabel="Used in servers when no rule below matches. DMs and group chats aren't affected."
+							label="Ping by default in servers"
+							subLabel="Used when no rule below matches."
 							value={settings.pingByDefault}
 							onValueChange={pingByDefault =>
 								save({ ...settings, pingByDefault })
 							}
+						/>
+						<TableSwitchRow
+							label="Ping by default in DMs"
+							subLabel="One-to-one DMs only. Group chats keep Discord's own default."
+							value={settings.pingInDMs}
+							onValueChange={pingInDMs => save({ ...settings, pingInDMs })}
 						/>
 					</TableRowGroup>
 
