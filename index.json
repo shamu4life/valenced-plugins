@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "name": "No Reply Mention",
-  "description": "Turns off reply pings by default on Valenced, with rules for people, roles and servers.",
+  "name": "Shamu's Valenced plugins",
+  "description": "Plugins for Valenced by Shamu.",
   "plugins": {
     "shamu4life.no-reply-mention": {
       "name": "No Reply Mention",
@@ -13,7 +13,7 @@
       },
       "versions": {
         "0.1.0": {
-          "url": "https://shamu4life.github.io/valenced-no-reply-mention/pool/shamu4life.no-reply-mention@0.1.0.zip",
+          "url": "https://shamu4life.github.io/valenced-plugins/pool/shamu4life.no-reply-mention@0.1.0.zip",
           "sha256": "29671130e7381503c04dc4897fc5687ea6bed19f2c60972bb2eacdeaa5b588d6",
           "size": 2492,
           "dependencies": {
