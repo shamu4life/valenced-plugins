@@ -54,7 +54,7 @@ export function shouldPing(settings: Settings, target: ReplyTarget): boolean {
 }
 
 export interface PendingReply {
-	channel?: { guild_id?: string | null }
+	channel?: { type?: number; guild_id?: string | null }
 	message?: { author?: { id?: string } }
 	shouldMention?: boolean
 	showMentionToggle?: boolean
@@ -65,6 +65,8 @@ export interface Lookups {
 	getOwnId(): string | undefined
 }
 
+const DirectMessage = 1
+
 export function applyRules<T extends PendingReply>(
 	reply: T,
 	settings: Settings,
@@ -74,6 +76,8 @@ export function applyRules<T extends PendingReply>(
 	// Without the @ button there would be no way to undo the plugin's choice.
 	if (!userId || reply.showMentionToggle === false) return reply
 	if (userId === getOwnId()) return reply
+	// Discord already starts these with the ping off.
+	if (reply.channel?.type === DirectMessage) return reply
 
 	const guildId = reply.channel?.guild_id
 	let roleIds: string[] | undefined

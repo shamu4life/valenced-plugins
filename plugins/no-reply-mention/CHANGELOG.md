@@ -6,6 +6,10 @@ All notable changes to No Reply Mention are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- One-to-one DMs keep Discord's own setting. Before, "Ping by default" or a rule for that person could turn the ping on there.
+
 ## [0.1.0] - 2026-12-31
 
 **Upgrading:** nothing to do.

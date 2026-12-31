@@ -6,7 +6,7 @@ A [Valenced](https://valenced.app) plugin for Discord mobile that turns off repl
 - Rules can turn pings on or off for a person, a role or a whole server.
 - You add rules by searching for a name. They're saved by ID, so a rename doesn't break them.
 
-**Does not:** touch names you @ in the message itself, replies to your own messages, or chats where Discord hides the mention button.
+**Does not:** touch names you @ in the message itself, replies to your own messages, one-to-one DMs, or chats where Discord hides the mention button.
 
 ## Install
 
@@ -34,7 +34,7 @@ Tap the plugin, then **Settings**. When several rules match, the first one in th
 
 | Rule | Applies to |
 |---|---|
-| Person | That person, everywhere |
+| Person | That person, in every server and group chat |
 | Role | Anyone with the role. If someone has two roles with different rules, they aren't pinged. |
 | Server | Everyone else in that server |
 | Ping by default | Everyone no other rule covers. Off to begin with. |

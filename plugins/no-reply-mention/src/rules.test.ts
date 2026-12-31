@@ -93,6 +93,21 @@ describe('applyRules', () => {
 		const s = settings({ pingByDefault: true })
 		expect(applyRules(p, s, lookups)).toEqual(p)
 	})
+	test('leaves one-to-one DMs alone, whatever the rules say', () => {
+		const s = settings({ pingByDefault: true, users: { u1: rule(true) } })
+		for (const shouldMention of [false, true]) {
+			const p = payload({
+				channel: { id: 'c1', type: 1, guild_id: null },
+				shouldMention,
+			})
+			expect(applyRules(p, s, lookups)).toBe(p)
+			expect(applyRules(p, DefaultSettings, lookups)).toBe(p)
+		}
+	})
+	test('still applies the rules in group chats', () => {
+		const p = payload({ channel: { id: 'c1', type: 3, guild_id: null } })
+		expect(applyRules(p, DefaultSettings, lookups).shouldMention).toBe(false)
+	})
 	test('leaves replies to your own messages alone', () => {
 		const p = payload({
 			message: { id: 'm1', author: { id: 'me' } },
