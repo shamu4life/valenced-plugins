@@ -58,12 +58,10 @@ describe('shouldPing', () => {
 		})
 		expect(shouldPing(s, { userId: 'u1', guildId: 'g1' })).toBe(true)
 	})
-	test('direct messages use person and overall rules only', () => {
-		const s = settings({ servers: { g1: rule(true) } })
-		expect(shouldPing(s, { userId: 'u1' })).toBe(false)
-	})
 	test('ids that look like object properties do not match', () => {
-		expect(shouldPing(DefaultSettings, { userId: 'constructor' })).toBe(false)
+		expect(
+			shouldPing(DefaultSettings, { userId: 'constructor', guildId: 'g1' }),
+		).toBe(false)
 	})
 })
 
@@ -93,20 +91,14 @@ describe('applyRules', () => {
 		const s = settings({ pingByDefault: true })
 		expect(applyRules(p, s, lookups)).toEqual(p)
 	})
-	test('leaves one-to-one DMs alone, whatever the rules say', () => {
+	test('leaves DMs and group chats alone, whatever the rules say', () => {
 		const s = settings({ pingByDefault: true, users: { u1: rule(true) } })
-		for (const shouldMention of [false, true]) {
-			const p = payload({
-				channel: { id: 'c1', type: 1, guild_id: null },
-				shouldMention,
-			})
-			expect(applyRules(p, s, lookups)).toBe(p)
-			expect(applyRules(p, DefaultSettings, lookups)).toBe(p)
-		}
-	})
-	test('still applies the rules in group chats', () => {
-		const p = payload({ channel: { id: 'c1', type: 3, guild_id: null } })
-		expect(applyRules(p, DefaultSettings, lookups).shouldMention).toBe(false)
+		for (const guild_id of [null, undefined])
+			for (const shouldMention of [false, true]) {
+				const p = payload({ channel: { id: 'c1', guild_id }, shouldMention })
+				expect(applyRules(p, s, lookups)).toBe(p)
+				expect(applyRules(p, DefaultSettings, lookups)).toBe(p)
+			}
 	})
 	test('leaves replies to your own messages alone', () => {
 		const p = payload({

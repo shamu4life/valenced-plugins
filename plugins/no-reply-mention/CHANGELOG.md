@@ -6,9 +6,13 @@ All notable changes to No Reply Mention are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-31
+
+**Upgrading:** nothing to do. Rules you've already added now only apply in servers.
+
 ### Fixed
 
-- One-to-one DMs keep Discord's own setting. Before, "Ping by default" or a rule for that person could turn the ping on there.
+- The plugin no longer changes replies in DMs and group chats. They keep Discord's own default.
 
 ## [0.1.0] - 2026-12-31
 
@@ -20,5 +24,6 @@ All notable changes to No Reply Mention are documented here. The format follows
 - Rules that turn reply pings on or off for a person, a role or a server.
 - Search in the plugin's settings for adding rules by name, or by user ID.
 
-[Unreleased]: https://github.com/shamu4life/valenced-plugins/compare/no-reply-mention@0.1.0...HEAD
+[Unreleased]: https://github.com/shamu4life/valenced-plugins/compare/no-reply-mention@0.1.1...HEAD
+[0.1.1]: https://github.com/shamu4life/valenced-plugins/compare/no-reply-mention@0.1.0...no-reply-mention@0.1.1
 [0.1.0]: https://github.com/shamu4life/valenced-plugins/releases/tag/no-reply-mention@0.1.0

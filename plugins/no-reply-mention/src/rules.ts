@@ -27,7 +27,7 @@ export function normalizeSettings(
 
 export interface ReplyTarget {
 	userId: string
-	guildId?: string | null
+	guildId: string
 	roleIds?: readonly string[]
 }
 
@@ -39,22 +39,17 @@ export function shouldPing(settings: Settings, target: ReplyTarget): boolean {
 	const user = find(settings.users, target.userId)
 	if (user) return user.ping
 
-	const { guildId } = target
-	if (guildId) {
-		const roles = (target.roleIds ?? [])
-			.map(id => find(settings.roles, id))
-			.filter(rule => rule !== undefined)
-		if (roles.length) return roles.every(rule => rule.ping)
+	const roles = (target.roleIds ?? [])
+		.map(id => find(settings.roles, id))
+		.filter(rule => rule !== undefined)
+	if (roles.length) return roles.every(rule => rule.ping)
 
-		const server = find(settings.servers, guildId)
-		if (server) return server.ping
-	}
-
-	return settings.pingByDefault
+	const server = find(settings.servers, target.guildId)
+	return server ? server.ping : settings.pingByDefault
 }
 
 export interface PendingReply {
-	channel?: { type?: number; guild_id?: string | null }
+	channel?: { guild_id?: string | null }
 	message?: { author?: { id?: string } }
 	shouldMention?: boolean
 	showMentionToggle?: boolean
@@ -65,8 +60,6 @@ export interface Lookups {
 	getOwnId(): string | undefined
 }
 
-const DirectMessage = 1
-
 export function applyRules<T extends PendingReply>(
 	reply: T,
 	settings: Settings,
@@ -76,13 +69,14 @@ export function applyRules<T extends PendingReply>(
 	// Without the @ button there would be no way to undo the plugin's choice.
 	if (!userId || reply.showMentionToggle === false) return reply
 	if (userId === getOwnId()) return reply
-	// Discord already starts these with the ping off.
-	if (reply.channel?.type === DirectMessage) return reply
 
+	// DMs and group chats keep Discord's own default.
 	const guildId = reply.channel?.guild_id
+	if (!guildId) return reply
+
 	let roleIds: string[] | undefined
 	try {
-		if (guildId) roleIds = getRoleIds(guildId, userId)
+		roleIds = getRoleIds(guildId, userId)
 	} catch {
 		// Without roles, the server and default rules still apply.
 	}

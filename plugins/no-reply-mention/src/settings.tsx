@@ -41,7 +41,7 @@ export default function SettingsComponent({
 					<TableRowGroup>
 						<TableSwitchRow
 							label="Ping by default"
-							subLabel="Used when no rule below matches. The @ button still changes a single reply."
+							subLabel="Used in servers when no rule below matches. DMs and group chats aren't affected."
 							value={settings.pingByDefault}
 							onValueChange={pingByDefault =>
 								save({ ...settings, pingByDefault })

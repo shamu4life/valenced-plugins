@@ -1,12 +1,12 @@
 # No Reply Mention
 
-A [Valenced](https://valenced.app) plugin for Discord mobile that turns off reply pings by default, with exceptions for the people, roles and servers you choose.
+A [Valenced](https://valenced.app) plugin for Discord mobile that turns off reply pings in servers by default, with exceptions for the people, roles and servers you choose.
 
-- Replies start with the mention button at **@ OFF**. Tap it to ping for that one reply.
+- In servers, replies start with the mention button at **@ OFF**. Tap it to ping for that one reply.
 - Rules can turn pings on or off for a person, a role or a whole server.
 - You add rules by searching for a name. They're saved by ID, so a rename doesn't break them.
 
-**Does not:** touch names you @ in the message itself, replies to your own messages, one-to-one DMs, or chats where Discord hides the mention button.
+**Does not:** touch names you @ in the message itself, or replies to your own messages. Replies in DMs and group chats keep Discord's own default.
 
 ## Install
 
@@ -21,7 +21,7 @@ You need Valenced with Discord 358.15 or newer. I've only tested it on Android, 
 
 3. Go back, tap **+**, install **No Reply Mention** and switch it on.
 
-To check it, start a reply to someone. The reply bar should say **@ OFF**.
+To check it, start a reply to someone in a server. The reply bar should say **@ OFF**.
 
 You can also download the ZIP from [Releases](https://github.com/shamu4life/valenced-plugins/releases) and use **Install from file** on the same screen. That copy won't update itself.
 
@@ -34,10 +34,10 @@ Tap the plugin, then **Settings**. When several rules match, the first one in th
 
 | Rule | Applies to |
 |---|---|
-| Person | That person, in every server and group chat |
+| Person | That person, in every server |
 | Role | Anyone with the role. If someone has two roles with different rules, they aren't pinged. |
 | Server | Everyone else in that server |
-| Ping by default | Everyone no other rule covers. Off to begin with. |
+| Ping by default | Everyone in a server that no other rule covers. Off to begin with. |
 
 So to ping everyone in one server except one person, add the server with its switch on and that person with theirs off.
 
