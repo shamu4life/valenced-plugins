@@ -1,5 +1,5 @@
 {
-	"name": "valenced-no-reply-mention",
+	"name": "valenced-plugins",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -9,7 +9,7 @@
 		"plan-releases": "valenced-plugin plan-releases",
 		"serve": "valenced-plugin serve",
 		"lint": "biome check",
-		"lint:types": "tsc -p plugins/no-reply-mention/tsconfig.json",
+		"lint:types": "tsc -b plugins/*/tsconfig.json",
 		"test": "bun test plugins"
 	},
 	"dependencies": {

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
+All notable changes to No Reply Mention are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -16,5 +16,5 @@ All notable changes to this project are documented here. The format follows
 - Rules that turn reply pings on or off for a person, a role or a server.
 - Search in the plugin's settings for adding rules by name, or by user ID.
 
-[Unreleased]: https://github.com/shamu4life/valenced-no-reply-mention/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/shamu4life/valenced-no-reply-mention/releases/tag/v0.1.0
+[Unreleased]: https://github.com/shamu4life/valenced-plugins/compare/no-reply-mention@0.1.0...HEAD
+[0.1.0]: https://github.com/shamu4life/valenced-plugins/releases/tag/no-reply-mention@0.1.0

@@ -1,5 +1,5 @@
 {
-	"name": "No Reply Mention",
-	"description": "Turns off reply pings by default on Valenced, with rules for people, roles and servers.",
+	"name": "Shamu's Valenced plugins",
+	"description": "Plugins for Valenced by Shamu.",
 	"channels": {}
 }

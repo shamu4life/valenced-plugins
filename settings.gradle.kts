@@ -27,7 +27,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "valenced-no-reply-mention"
+rootProject.name = "valenced-plugins"
 
 val pluginRoots = listOf("plugins", "themes")
 
