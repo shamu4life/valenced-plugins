@@ -29,20 +29,32 @@ A Valenced plugin for Android that lets DMs and calls from chosen people through
 
 1. The settings page (TypeScript) saves the list to the plugin's `storage.json`.
 2. The native part (Kotlin) reads that file directly, so it doesn't need Discord's interface to be running.
-3. It hooks Android's own `NotificationManager.notify`, which keeps its name between Discord versions, and looks only at alerts in Discord's `directMessages` and `calls` categories.
-4. It gets the sender's Discord ID from the push. If that person is listed for that kind of alert, it posts the alert in the matching new category with the same tag and ID, so opening, replying, answering and dismissing still work.
-5. If the ID is missing, or anything fails, the original alert is posted unchanged. The plugin must never cause a lost alert.
+3. It hooks two methods that keep their names between Discord versions. Firebase's `handleIntent` gives it the push, and Android's `NotificationManager.notify` gives it the alert Discord builds from that push.
+4. The push says what it is (`type`: `MESSAGE_CREATE` or `CALL_RING`), who sent it (`user_id`), and whether the chat is one-to-one (`channel_type` 1) or a group (3). The plugin matches it to the alert by `channel_id`, which is part of the alert's tag.
+5. If that person is listed for that kind of alert, it changes only the alert's category. Opening, replying, answering and dismissing are still Discord's.
+6. If anything is missing or fails, the alert keeps its original category. The plugin must never cause a lost alert.
+
+Two safeguards come from testing:
+
+- Discord deletes notification categories it didn't create each time it starts. The plugin blocks that for its own two.
+- Android drops an alert sent to a category that doesn't exist, so the plugin checks that the category is there before moving anything.
 
 The new categories start with the same sound, vibration and importance as Discord's own. After that, Android lets only the user change them.
 
-## Check first
+## Test build results
 
-These decide whether the design holds, so a throwaway build answers them before the real one. It logs which fields an alert has, never message text or names.
+Run on an Android 16 emulator with Discord 358.15, using made-up pushes sent only inside the emulator.
 
-1. Is the sender's ID available for a DM and for a call?
-2. Can a one-to-one call be told apart from a group call?
-3. Do the hooks run when a push arrives with Discord fully closed?
-4. When several DMs are grouped, does the group's summary alert stay in the old category and silence them?
+| Question | Result |
+|---|---|
+| Is the sender's ID available for a DM and a call? | Yes, in both |
+| Can one-to-one and group be told apart? | Yes, by `channel_type` |
+| Does it work with Discord fully closed? | Yes. The plugin loads before the push is handled |
+| With Do Not Disturb on, does a listed person get through? | Yes, for DMs and calls |
+| Does an unlisted person stay silent? | Yes, for DMs and calls |
+| Does a group summary alert silence a DM? | No summary appeared with up to three DM alerts showing |
+
+Still to confirm with a real alert: that Discord's servers fill in `user_id` as the app expects, and that answering a moved call works.
 
 ## Done when
 
