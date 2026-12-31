@@ -54,7 +54,9 @@ Run on an Android 16 emulator with Discord 358.15, using made-up pushes sent onl
 | Does an unlisted person stay silent? | Yes, for DMs and calls |
 | Does a group summary alert silence a DM? | No summary appeared with up to three DM alerts showing |
 
-Still to confirm with a real alert: that Discord's servers fill in `user_id` as the app expects, and that answering a moved call works.
+A real DM from a bot then confirmed that Discord's servers fill in `user_id` and `channel_type`, and that DMs normally land in the `directMessages` category.
+
+Still to confirm with a real call: that it fills in the same fields, and that answering a moved call works.
 
 ## Done when
 

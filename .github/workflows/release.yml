@@ -14,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write
+  packages: read # For Gradle to download the Valenced API.
 
 env:
   # Branch holding the pool. Set the POOL_BRANCH repository variable to move it.
@@ -50,6 +51,8 @@ jobs:
       - name: Build plugins
         if: steps.plan.outputs.count != '0'
         run: ./gradlew --no-daemon packageAllPlugins
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Publish to the pool
         if: steps.plan.outputs.count != '0'

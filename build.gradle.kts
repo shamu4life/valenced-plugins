@@ -7,6 +7,7 @@ import java.nio.file.Files
 import java.util.concurrent.Callable
 import javax.inject.Inject
 import org.gradle.process.ExecOperations
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
@@ -173,8 +174,9 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
             compileSdk = compileSdkVer.toInt()
             defaultConfig { minSdk = minSdkVer.toInt() }
             compileOptions {
-                sourceCompatibility = JavaVersion.toVersion(javaVer)
-                targetCompatibility = JavaVersion.toVersion(javaVer)
+                // Older build tools, including AGP's default, can't dex Java 25 classes.
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
             }
             sourceSets {
                 named("main") { kotlin.directories += "src/main/kotlin" }
@@ -183,6 +185,7 @@ configure(subprojects.filter { project -> pluginRoots.any { project.path.startsW
 
         extensions.configure<KotlinAndroidProjectExtension> {
             jvmToolchain(javaVer.toInt())
+            compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
         }
 
         tasks.configureEach {
