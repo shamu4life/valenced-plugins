@@ -5,3 +5,16 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-31
+
+**Upgrading:** nothing to do.
+
+### Added
+
+- Replies no longer ping by default. The mention button still turns the ping on for a single reply.
+- Rules that turn reply pings on or off for a person, a role or a server.
+- Search in the plugin's settings for adding rules by name, or by user ID.
+
+[Unreleased]: https://github.com/shamu4life/valenced-no-reply-mention/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/shamu4life/valenced-no-reply-mention/releases/tag/v0.1.0

@@ -68,7 +68,7 @@ describe('shouldPing', () => {
 })
 
 describe('applyRules', () => {
-	const roles = () => ['r1']
+	const lookups = { getRoleIds: () => ['r1'], getOwnId: () => 'me' }
 	const payload = (extra = {}) => ({
 		type: 'CREATE_PENDING_REPLY',
 		channel: { id: 'c1', guild_id: 'g1' },
@@ -78,32 +78,42 @@ describe('applyRules', () => {
 		...extra,
 	})
 	test('turns the ping off and keeps the rest of the event', () => {
-		expect(applyRules(payload(), DefaultSettings, roles)).toEqual(
+		expect(applyRules(payload(), DefaultSettings, lookups)).toEqual(
 			payload({ shouldMention: false }),
 		)
 	})
 	test('turns the ping on when a role rule says so', () => {
 		const s = settings({ roles: { r1: rule(true) } })
 		expect(
-			applyRules(payload({ shouldMention: false }), s, roles).shouldMention,
+			applyRules(payload({ shouldMention: false }), s, lookups).shouldMention,
 		).toBe(true)
 	})
 	test('leaves replies without a mention button alone', () => {
 		const p = payload({ showMentionToggle: false, shouldMention: false })
 		const s = settings({ pingByDefault: true })
-		expect(applyRules(p, s, roles)).toEqual(p)
+		expect(applyRules(p, s, lookups)).toEqual(p)
+	})
+	test('leaves replies to your own messages alone', () => {
+		const p = payload({
+			message: { id: 'm1', author: { id: 'me' } },
+			shouldMention: false,
+		})
+		const s = settings({ pingByDefault: true })
+		expect(applyRules(p, s, lookups)).toBe(p)
 	})
 	test('passes an unexpected event through untouched', () => {
 		const p: PendingReply = {}
-		expect(applyRules(p, DefaultSettings, roles)).toBe(p)
+		expect(applyRules(p, DefaultSettings, lookups)).toBe(p)
 	})
 	test('still works when the role lookup throws', () => {
-		const lookup = () => {
+		const getRoleIds = () => {
 			throw new Error('store missing')
 		}
-		expect(applyRules(payload(), DefaultSettings, lookup).shouldMention).toBe(
-			false,
-		)
+		const reply = applyRules(payload(), DefaultSettings, {
+			...lookups,
+			getRoleIds,
+		})
+		expect(reply.shouldMention).toBe(false)
 	})
 })
 
@@ -137,6 +147,10 @@ describe('searchTargets', () => {
 	})
 	test('a leading @ is ignored', () => {
 		expect(searchTargets(all, '@ann_b').map(t => t.id)).toEqual(['1'])
+	})
+	test('several words can match the name and the server', () => {
+		expect(searchTargets(all, 'band annex').map(t => t.id)).toEqual(['2'])
+		expect(searchTargets(all, 'band nope')).toEqual([])
 	})
 	test('stops at the limit', () => {
 		expect(searchTargets(all, 'ann', 2)).toHaveLength(2)

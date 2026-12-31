@@ -23,13 +23,17 @@ interface User {
 
 const stores = Stores as unknown as DiscordStores
 
-export function getMemberRoleIds(guildId: string, userId: string) {
+export function getOwnId() {
+	return stores.UserStore.getCurrentUser()?.id
+}
+
+export function getRoleIds(guildId: string, userId: string) {
 	return stores.GuildMemberStore.getMember(guildId, userId)?.roles
 }
 
 /** Everyone Discord has loaded, plus your servers and their roles. */
 export function getTargets(): Target[] {
-	const me = stores.UserStore.getCurrentUser()?.id
+	const me = getOwnId()
 	const targets: Target[] = []
 
 	for (const user of Object.values(stores.UserStore.getUsers())) {

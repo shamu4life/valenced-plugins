@@ -60,14 +60,20 @@ export interface PendingReply {
 	showMentionToggle?: boolean
 }
 
+export interface Lookups {
+	getRoleIds(guildId: string, userId: string): string[] | undefined
+	getOwnId(): string | undefined
+}
+
 export function applyRules<T extends PendingReply>(
 	reply: T,
 	settings: Settings,
-	getRoleIds: (guildId: string, userId: string) => string[] | undefined,
+	{ getRoleIds, getOwnId }: Lookups,
 ): T {
 	const userId = reply.message?.author?.id
-	// Discord hides the button where the choice doesn't apply, such as your own messages.
+	// Without the @ button there would be no way to undo the plugin's choice.
 	if (!userId || reply.showMentionToggle === false) return reply
+	if (userId === getOwnId()) return reply
 
 	const guildId = reply.channel?.guild_id
 	let roleIds: string[] | undefined
@@ -115,14 +121,15 @@ export function searchTargets(
 ): Target[] {
 	const query = text.trim().replace(/^@/, '').toLowerCase()
 	if (!query) return []
+	const words = query.split(/\s+/)
 
 	const ranked: [rank: number, target: Target][] = []
 	for (const target of targets) {
 		const name = target.name.toLowerCase()
-		const detail = target.detail?.toLowerCase().replace(/^@/, '')
+		const all = `${name} ${target.detail?.toLowerCase() ?? ''}`
 		if (target.id === query || name.startsWith(query)) ranked.push([0, target])
 		else if (name.includes(query)) ranked.push([1, target])
-		else if (detail?.includes(query)) ranked.push([2, target])
+		else if (words.every(word => all.includes(word))) ranked.push([2, target])
 	}
 	if (!ranked.length && /^\d{17,20}$/.test(query))
 		return [{ kind: 'users', id: query, name: query, detail: 'Add by user ID' }]
