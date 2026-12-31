@@ -9,7 +9,7 @@
       "author": "Shamu (https://github.com/shamu4life \"GitHub\")",
       "icon": "ic_swipe_reply_24px",
       "channels": {
-        "latest": "0.1.1"
+        "latest": "0.2.0"
       },
       "versions": {
         "0.1.0": {
@@ -29,6 +29,19 @@
           "url": "https://shamu4life.github.io/valenced-plugins/pool/shamu4life.no-reply-mention@0.1.1.zip",
           "sha256": "33ab40d3a15ea42ee246050e24df1e4749066f65f23694490e31794746fc61b7",
           "size": 2486,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        },
+        "0.2.0": {
+          "url": "https://shamu4life.github.io/valenced-plugins/pool/shamu4life.no-reply-mention@0.2.0.zip",
+          "sha256": "9fd9b6494510d44e8ea7d5e6ba6f1c37608cd41192e0c162ac9c851745f1cecc",
+          "size": 2557,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
