@@ -8,6 +8,7 @@ Plugins I've made for [Valenced](https://valenced.app), a modified Discord clien
 | Plugin | What it does | Changes |
 |---|---|---|
 | [No Reply Mention](plugins/no-reply-mention/README.md) | Turns off reply pings by default, with rules for people, roles and servers | [Changelog](plugins/no-reply-mention/CHANGELOG.md) |
+| [Priority People](plugins/priority-people/README.md) | Lets DMs and calls from people you choose through Do Not Disturb. Android only. | [Changelog](plugins/priority-people/CHANGELOG.md) |
 
 ## Install
 
@@ -36,6 +37,8 @@ bun install
 bun run test
 ./gradlew packageAllPlugins   # writes the ZIPs to build/dist/
 ```
+
+The last step downloads the Valenced API from GitHub Packages, which needs a login even for public packages. Set `GITHUB_ACTOR` to your username and `GITHUB_TOKEN` to a token with `read:packages`.
 
 Each folder in `plugins/` is one plugin. Pushing a new `version` in its `manifest.json` to `main` releases it, with notes from its `CHANGELOG.md`.
 
