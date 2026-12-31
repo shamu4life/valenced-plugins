@@ -52,6 +52,30 @@
           }
         }
       }
+    },
+    "shamu4life.priority-people": {
+      "name": "Priority People",
+      "description": "Lets DMs and calls from people you choose through your phone's Do Not Disturb.",
+      "author": "Shamu (https://github.com/shamu4life \"GitHub\")",
+      "icon": "BellIcon",
+      "channels": {
+        "latest": "0.1.0"
+      },
+      "versions": {
+        "0.1.0": {
+          "url": "https://shamu4life.github.io/valenced-plugins/pool/shamu4life.priority-people@0.1.0.zip",
+          "sha256": "7ea5c5c62ffd1f48eeca91a079997b2a01a0a22ccf7885cfdab5e3208ae9580a",
+          "size": 12722,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": ">=358.15"
+            }
+          }
+        }
+      }
     }
   }
 }
