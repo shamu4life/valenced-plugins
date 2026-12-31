@@ -4,6 +4,8 @@ Format: [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Versions
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-31
+
 **Upgrading:** this is the first version. After installing it, turn on "Override Do Not Disturb" for Priority DMs and Priority calls.
 
 ### Added
